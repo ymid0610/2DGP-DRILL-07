@@ -26,20 +26,6 @@ class BOY:
         self.frame = (self.frame + 1) % 8
         pass
 
-class Zombie:
-    def __init__(self):
-        self.x, self.y = 100, 170
-        self.frame = 0
-        self.image = load_image('zombie_run_animation.png')
-    def update(self):
-        self.frame = (self.frame + 1) % 10
-        self.x += 5
-    def draw(self):
-        frame_width = self.image.w // 10
-        frame_height = self.image.h
-        self.image.clip_draw(self.frame * frame_width, 0, frame_width, frame_height,
-        self.x, self.y, frame_width // 2, frame_height // 2)
-
 def handle_events():
     global running
     events = get_events()
@@ -65,10 +51,6 @@ def reset_world():
     # 소년을 11명을 만들고, 월드에 추가
     team = [BOY() for _ in range(11)]  # 소년 객체를 리스트로 생성
     world += team
-
-    # 좀비를 1명 만들고, 월드에 추가
-    zombie = Zombie()
-    world.append(zombie)
 
 # 게임 로직
 def update_world():
