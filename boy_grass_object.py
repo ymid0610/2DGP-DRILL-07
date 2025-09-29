@@ -39,7 +39,11 @@ class BALL:
     def draw(self):
         self.image.draw(self.x, self.y)
     def update(self):
-        pass
+        self.y -= self.speed
+        if self.y <= 30+31 and self.size == 0:
+            self.y = 61
+        elif self.y <= 30+41 and self.size == 1:
+            self.y = 71
     pass
 
 def handle_events():
