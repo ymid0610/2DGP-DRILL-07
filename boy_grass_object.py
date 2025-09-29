@@ -28,7 +28,14 @@ class BOY:
 
 class BALL:
     def __init__(self):
-        pass
+        self.size = random.randint(0, 1)
+        if self.size == 0:
+            self.image = load_image('ball21x21.png')
+        else:
+            self.image = load_image('ball41x41.png')
+        self.x = random.randint(100, 700)
+        self.y = 599
+        self.speed = random.randint(1, 5)
     def draw(self):
         pass
     def update(self):
