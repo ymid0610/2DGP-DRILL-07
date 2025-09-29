@@ -26,6 +26,15 @@ class BOY:
         self.frame = (self.frame + 1) % 8
         pass
 
+class BALL:
+    def __init__(self):
+        pass
+    def draw(self):
+        pass
+    def update(self):
+        pass
+    pass
+
 def handle_events():
     global running
     events = get_events()
@@ -36,6 +45,7 @@ def handle_events():
             running = False
 
 open_canvas()
+
 
 def reset_world():
     global running
@@ -51,6 +61,9 @@ def reset_world():
     # 소년을 11명을 만들고, 월드에 추가
     team = [BOY() for _ in range(11)]  # 소년 객체를 리스트로 생성
     world += team
+
+    balls = [BALL() for _ in range(20)]
+    world += balls
 
 # 게임 로직
 def update_world():
