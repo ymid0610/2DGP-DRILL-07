@@ -37,7 +37,7 @@ class BALL:
         self.y = 599
         self.speed = random.randint(1, 5)
     def draw(self):
-        pass
+        self.image.draw(self.x, self.y)
     def update(self):
         pass
     pass
@@ -52,7 +52,6 @@ def handle_events():
             running = False
 
 open_canvas()
-
 
 def reset_world():
     global running
