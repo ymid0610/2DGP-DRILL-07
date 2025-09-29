@@ -17,8 +17,8 @@ class GRASS:
 class BOY:
     def __init__(self):
         self.image = load_image('run_animation.png')
-        self.x = 400
-        self.frame = 0
+        self.x = random.randint(100, 700)
+        self.frame = random.randint(0, 7)
     def draw(self):
         self.image.clip_draw(self.frame*100, 0, 100, 100, self.x, 90)
     def update(self):
@@ -40,23 +40,25 @@ open_canvas()
 def reset_world():
     global running
     global grass
-    global boy
+    global team
     grass = GRASS()
-    boy = BOY()
+    team = [BOY() for _ in range(11)]  # 소년 객체를 리스트로 생성
 
     running = True
     pass
 
 # 게임 로직
 def update_world():
-    boy.update() # 소년의 상호작용을 시뮬레이션계산
+    for boy in team:
+        boy.update() # 소년의 상호작용을 시뮬레이션계산
     pass
 
 def render_world():
     # 월드에 객체들을 그린다.
     clear_canvas()
     grass.draw()
-    boy.draw()
+    for boy in team:
+        boy.draw()
     update_canvas()
     pass
 
